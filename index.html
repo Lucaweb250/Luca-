@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>เกมพิมพ์ดีดสวนสัตว์หรรษา 🦁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Prompt:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="topbar" class="topbar hidden">
+    <div class="brand">
+      <div class="logo">🐯</div>
+      <div>
+        <div class="brand-title">สวนสัตว์นักพิมพ์ (Typing Zoo)</div>
+        <div class="brand-sub">ฝึกพิมพ์สนุกๆ สำหรับหนูๆ ป.2</div>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn" data-goto="#/home">🏡 หน้าหลัก</button>
+      <button class="nav-btn" data-goto="#/results">🏆 คะแนน</button>
+      <button id="btnPlayQuick" class="nav-btn primary" data-goto="#/game">🎮 เริ่มเล่นเกม</button>
+      <button id="btnLogout" class="nav-btn logout">ออก</button>
+    </nav>
+  </div>
+
+  <section id="route-login" class="section login-wrap">
+    <div class="card bounce-in">
+      <div style="text-align:center; font-size:3rem; margin-bottom:10px;">🦁🦓🦒</div>
+      <h2 class="h2">ยินดีต้อนรับเข้าสู่สวนสัตว์!</h2>
+      <p class="muted">กรอกชื่อของหนูๆ เพื่อรับบัตรเข้าสวนสัตว์จ้ะ</p>
+      
+      <div class="grid" style="margin-top:20px">
+        <div class="field"><label>ชื่อจริง (ไม่ต้องใส่ ด.ช./ด.ญ.)</label><input id="inFirst" placeholder="เช่น มานี"/></div>
+        <div class="field"><label>นามสกุล</label><input id="inLast" placeholder="เช่น ใจดี"/></div>
+        <div class="field"><label>ชั้นเรียน</label><input id="inClass" placeholder="เช่น ป.2/1"/></div>
+        <div class="field"><label>เลขที่</label><input id="inNo" type="number" placeholder="เช่น 5"/></div>
+      </div>
+      
+      <div class="row gap center-actions">
+        <button id="btnLogin" class="btn primary big-btn">🚀 เข้าสู่ระบบ</button>
+      </div>
+      
+      <div class="teacher-zone">
+        <h4>👩‍🏫 โซนคุณครู</h4>
+        <div class="row gap">
+          <button id="btnExportStudentsLogin" class="btn sm">⬇️ โหลดรายชื่อ (Excel)</button>
+          <button id="btnClearStudentsLogin" class="btn sm warn">🗑 ลบรายชื่อ</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ชื่อเพื่อนๆ ที่มาแล้ว</th><th>ชั้น</th><th>เลขที่</th></tr></thead>
+            <tbody id="tblStudentsLogin"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-home" class="section hidden">
+    <div class="home-head">
+      <div>
+        <div class="welcome">สวัสดีจ้ะ, <strong id="who" class="highlight-text"></strong> 👋</div>
+        <div class="muted">วันนี้เราจะมาฝึกพิมพ์คำศัพท์สนุกๆ กันนะ!</div>
+      </div>
+      <div>
+        <button class="btn primary big-btn wobble" data-goto="#/game">👉 ไปเล่นเกมกันเลย!</button>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile big decoration-bg">
+        <div class="title">🌟 ภารกิจวันนี้</div>
+        <div class="links">
+          <a href="#" target="_blank">🖐️ ดูวิดีโอ: การวางมือบนแป้นเหย้า (Home Row)</a>
+          <a href="#" target="_blank">📝 ใบงาน: รู้จักตัวอักษร A-Z</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="title">🏅 ผลงานล่าสุดของหนู</div>
+        <table>
+          <thead><tr><th>เวลา</th><th>คะแนน</th><th>ดาว</th></tr></thead>
+          <tbody id="tblLatest"></tbody>
+        </table>
+        <div class="teacher-controls">
+          <button id="btnExportResultsHome" class="btn sm">โหลดผล</button>
+          <button id="btnClearResultsHome" class="btn sm warn">ลบผล</button>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="title">⚙️ เป้าหมายวันนี้</div>
+        <div class="grid two">
+          <div class="field"><label>คะแนนที่ต้องได้</label><input id="minScoreHome" value="10"/></div>
+          <div class="field"><label>ความแม่นยำ (%)</label><input id="minAccHome" value="80"/></div>
+        </div>
+        <p class="muted small-text">*ให้คุณครูช่วยตั้งค่าได้นะจ๊ะ</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-game" class="game-wrap hidden" aria-hidden="true">
+    <canvas id="game" class="canvas"></canvas>
+    
+    <div class="hud" id="hudLeft">
+      <div class="chip time">⏳ เวลา: <strong id="statTime">60</strong></div>
+      <div class="chip score">⭐ คะแนน: <strong id="statScore">0</strong></div>
+      <div class="chip">❌ พลาด: <strong id="statMiss">0</strong></div>
+      <div class="chip">🎯 แม่นยำ: <strong id="statAcc">100%</strong></div>
+    </div>
+
+    <div class="hud-right">
+      <button id="btnBackHome" class="nav-btn">🏠 กลับบ้าน</button>
+      <button id="btnPause" class="nav-btn">⏸ พักแป๊บ</button>
+      <button id="btnReset" class="nav-btn">🔄 เอาใหม่</button>
+      <button id="btnStart" class="nav-btn primary pulse">▶️ เริ่มเลย</button>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="controls-container">
+        <div class="game-options">
+          <select id="mode" class="nav-btn"><option value="letters">🔤 ตัวอักษรตก</option><option value="words" selected>📝 พิมพ์คำศัพท์</option></select>
+          <select id="difficulty" class="nav-btn"><option value="easy">🐣 ง่ายมาก</option><option value="normal" selected>🐥 ปกติ</option><option value="hard">🦅 ท้าทาย</option></select>
+          <select id="wordSet" class="nav-btn"><option value="animals">🦁 สัตว์ (Animals)</option><option value="fruits">🍎 ผลไม้ (Fruits)</option><option value="numbers">1️⃣ ตัวเลข (Numbers)</option></select>
+          <div style="display:none">
+            <input id="timeLimit" value="60">
+            <input id="minScore" value="10">
+            <input id="minAcc" value="80">
+            <input id="studentName">
+          </div>
+        </div>
+        
+        <div class="input-zone" id="wrapWordInput" style="display:none">
+          <label>พิมพ์คำที่เห็นในลูกโป่ง 👇</label>
+          <input id="wordInputFS" class="big-input" placeholder="พิมพ์ตรงนี้เลย..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div id="kbd" class="kbd"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-results" class="section hidden">
+    <h2 class="h2">🏆 กระดานคนเก่ง</h2>
+    <div class="row gap">
+      <button id="btnExportStudents" class="btn">⬇️ รายชื่อ (Excel)</button>
+      <button id="btnExportResults" class="btn">⬇️ ผลคะแนน (Excel)</button>
+      <button id="btnClearStudents" class="btn warn">ล้างรายชื่อ</button>
+      <button id="btnClearResults" class="btn warn">ล้างคะแนน</button>
+    </div>
+    <div class="tiles">
+      <div class="tile big">
+        <div class="title">รายชื่อเพื่อนๆ</div>
+        <table>
+          <thead><tr><th>ชื่อ-สกุล</th><th>ชั้น</th><th>เลขที่</th></tr></thead>
+          <tbody id="tblStudents"></tbody>
+        </table>
+      </div>
+      <div class="tile big">
+        <div class="title">ประวัติการเล่น</div>
+        <table>
+          <thead><tr><th>เวลา</th><th>ชื่อ</th><th>คะแนน</th><th>แม่นยำ</th><th>ผลลัพธ์</th></tr></thead>
+          <tbody id="tblResults"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
